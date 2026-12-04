@@ -24,3 +24,9 @@
 .cart-badge {
   font-size: 0.65rem;
 }
+
+.chart-container {
+  position: relative;
+  max-width: 360px;
+  margin: 0 auto;
+}
