@@ -79,7 +79,7 @@
                     <td class="text-end text-nowrap">{{coche.price | currency:'EUR'}}</td>
                     <td>{{coche.category}}</td>
                     <td><span class="badge"
-                        [class.text-bg-success]="coche.state === 'Disponible'" [class.text-bg-secondary]="coche.state === 'Comprado'">{{coche.state}}</span></td>
+                        [class.text-bg-success]="coche.state !== 'Comprado'" [class.text-bg-secondary]="coche.state === 'Comprado'">{{coche.state}}</span></td>
                     <td>
                     <div class="d-flex gap-2">
                         <a class="btn btn-sm btn-outline-primary"

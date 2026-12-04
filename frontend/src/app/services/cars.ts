@@ -10,7 +10,7 @@ export class Cars {
   get_cars(){
     const get_url = `${environment.apiUrl}cars`
     return this.http.get<Car[]>(get_url);
-      }
+  }
 
   delete_car(id: string){
     const delete_url = `${environment.apiUrl}cars/${id}`
