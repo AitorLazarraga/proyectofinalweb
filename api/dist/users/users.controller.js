@@ -10,10 +10,11 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
-import { Body, Controller, Post } from '@nestjs/common';
-import { ApiTags } from '@nestjs/swagger';
+import { Body, Controller, Get, Post, UseGuards } from '@nestjs/common';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { UsersService } from './users.service.js';
 import { CreateUserDto } from '../auth/dto/create-user.dto.js';
+import { JwtGuard } from '../auth/jwt.guard.js';
 let UsersController = class UsersController {
     usersService;
     constructor(usersService) {
@@ -21,6 +22,9 @@ let UsersController = class UsersController {
     }
     register(dto) {
         return this.usersService.register(dto);
+    }
+    getMap() {
+        return this.usersService.getMap();
     }
 };
 __decorate([
@@ -30,6 +34,14 @@ __decorate([
     __metadata("design:paramtypes", [CreateUserDto]),
     __metadata("design:returntype", void 0)
 ], UsersController.prototype, "register", null);
+__decorate([
+    ApiBearerAuth(),
+    UseGuards(JwtGuard),
+    Get('locations'),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], UsersController.prototype, "getMap", null);
 UsersController = __decorate([
     ApiTags('Users'),
     Controller('users'),

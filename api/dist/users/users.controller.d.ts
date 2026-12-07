@@ -11,4 +11,11 @@ export declare class UsersController {
         _id: import("mongoose").Types.ObjectId;
         __v: number;
     }>;
+    getMap(): Promise<(import("mongoose").Document<unknown, {}, import("./schemas/user.schema.js").User, {}, import("mongoose").DefaultSchemaOptions> & import("./schemas/user.schema.js").User & {
+        _id: import("mongoose").Types.ObjectId;
+    } & {
+        __v: number;
+    } & {
+        id: string;
+    })[]>;
 }

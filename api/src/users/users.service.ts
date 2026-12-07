@@ -27,4 +27,8 @@ export class UsersService {
     findByEmail(email: string){
         return this.userModel.findOne({ email }).exec();
     }
+
+    getMap(){
+        return this.userModel.find().select('username latitude longitude').exec()
+    }
 }

@@ -37,6 +37,9 @@ let UsersService = class UsersService {
     findByEmail(email) {
         return this.userModel.findOne({ email }).exec();
     }
+    getMap() {
+        return this.userModel.find().select('username latitude longitude').exec();
+    }
 };
 UsersService = __decorate([
     Injectable(),
