@@ -2,7 +2,7 @@ import { ConflictException, Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 import { User } from './schemas/user.schema.js';
-import { CreateUserDto } from './dto/create-user.dto.js';
+import { CreateUserDto } from '../auth/dto/create-user.dto.js';
 import * as bcrypt from 'bcrypt';
 
 @Injectable()
@@ -22,6 +22,9 @@ export class UsersService {
                 }
             throw error;
         }
-
 }
+
+    findByEmail(email: string){
+        return this.userModel.findOne({ email }).exec();
+    }
 }
