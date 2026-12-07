@@ -7,4 +7,5 @@ export declare class AuthController {
         access_token: string;
         user: string;
     }>;
+    profile(req: any): any;
 }

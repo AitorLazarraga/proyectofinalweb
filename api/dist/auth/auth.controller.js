@@ -10,11 +10,11 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 var __param = (this && this.__param) || function (paramIndex, decorator) {
     return function (target, key) { decorator(target, key, paramIndex); }
 };
-var _a;
-import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, HttpStatus, Post, Req, UseGuards } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
-import { ApiTags } from '@nestjs/swagger';
+import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { LoginUserDto } from './dto/login.dto.js';
+import { JwtGuard } from './jwt.guard.js';
 let AuthController = class AuthController {
     authService;
     constructor(authService) {
@@ -23,15 +23,27 @@ let AuthController = class AuthController {
     login(dto) {
         return this.authService.login(dto);
     }
+    profile(req) {
+        return req.user;
+    }
 };
 __decorate([
     HttpCode(HttpStatus.OK),
     Post('login'),
     __param(0, Body()),
     __metadata("design:type", Function),
-    __metadata("design:paramtypes", [typeof (_a = typeof LoginUserDto !== "undefined" && LoginUserDto) === "function" ? _a : Object]),
+    __metadata("design:paramtypes", [LoginUserDto]),
     __metadata("design:returntype", void 0)
 ], AuthController.prototype, "login", null);
+__decorate([
+    UseGuards(JwtGuard),
+    ApiBearerAuth(),
+    Get('profile'),
+    __param(0, Req()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", void 0)
+], AuthController.prototype, "profile", null);
 AuthController = __decorate([
     ApiTags('Auth'),
     Controller('auth'),
