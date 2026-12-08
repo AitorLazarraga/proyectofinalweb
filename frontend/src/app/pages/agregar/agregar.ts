@@ -1,13 +1,13 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Auth } from '../../services/auth';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Car, CarRequest } from '../../models/car';
 import { Cars } from '../../services/cars';
 import { Navbar } from '../../components/navbar/navbar';
 
 @Component({
-  imports: [ReactiveFormsModule, Navbar, RouterLink, RouterLinkActive],
+  imports: [ReactiveFormsModule, Navbar, RouterLink],
   selector: 'app-agregar',
   styleUrl: './agregar.css',
   templateUrl: './agregar.html',

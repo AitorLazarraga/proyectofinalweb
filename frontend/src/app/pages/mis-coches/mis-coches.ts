@@ -3,12 +3,11 @@ import { Navbar } from '../../components/navbar/navbar';
 import { Car } from '../../models/car';
 import { Cars } from '../../services/cars'
 import { CurrencyPipe, DecimalPipe } from '@angular/common';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { Auth } from '../../services/auth';
-import { filter } from 'rxjs';
 
 @Component({
-  imports: [Navbar, CurrencyPipe, DecimalPipe, RouterLink, RouterLinkActive],
+  imports: [Navbar, CurrencyPipe, DecimalPipe, RouterLink],
   selector: 'app-mis-coches',
   styleUrl: './mis-coches.css',
   templateUrl: './mis-coches.html',
