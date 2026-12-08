@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service } from '@angular/core';
 import { environment } from '../../environments/environment';
-import { LoginRequest, LoginResponse, RegisterRequest, User } from '../models/user';
+import { LoginRequest, LoginResponse, RegisterRequest, User, UserLocation } from '../models/user';
 import { tap } from 'rxjs';
 import { Car } from '../models/car';
 
@@ -48,6 +48,11 @@ export class Auth {
 
     logout(){
         localStorage.clear();
+    }
+
+    get_locations(){
+        const locations_url = `${environment.apiUrl}users/locations`;
+        return this.http.get<UserLocation[]>(locations_url);
     }
 }
 

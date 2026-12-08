@@ -23,3 +23,5 @@ export interface LoginRequest {
     email: string;
     password: string;
 }
+
+export type UserLocation = Pick<User, '_id' | 'username' | 'latitude' | 'longitude'>;
